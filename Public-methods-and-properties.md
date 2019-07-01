@@ -1,6 +1,6 @@
  - `AddTextChangeListener(TextWatcher textWatcher)`
  - `ClearSuggestions()`
- - `CisableSearch()`
+ - `DisableSearch()`
  - `EnableSearch()`
  - `GetLastSuggestions()`
  - `PopUpMenu`
