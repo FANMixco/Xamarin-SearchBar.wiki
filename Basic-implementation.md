@@ -2,13 +2,13 @@
 
 ***
 
-### Step 1. Download the NuGet from:**
+### Step 1. Download the package from NuGet:
 
 https://www.nuget.org/packages/Xamarin-MaterialSearchBar/
 
 ***
 
-###Step 2. Define your control in your XML**
+###Step 2. Define your control in your XML
 
 ```xml
 <tk.supernovaic.MaterialSearchBar.MaterialSearchBar
@@ -23,7 +23,7 @@ https://www.nuget.org/packages/Xamarin-MaterialSearchBar/
 
 ***
 
-### Step 3. Define your Activity**
+### Step 3. Define your Activity
 
 Edit the Activity (**AppCompatActivity**) where you are working and add the following parts:
 
