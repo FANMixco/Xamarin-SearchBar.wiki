@@ -19,9 +19,9 @@ https://www.nuget.org/packages/Xamarin-MaterialSearchBar/
         android:layout_height="wrap_content"
         android:id="@+id/searchBar" />
 
-**Step 3. Define your Activity**
-
 ***
+
+**Step 3. Define your Activity**
 
 Edit the Activity (**AppCompatActivity**) where you are working and add the following parts:
 
