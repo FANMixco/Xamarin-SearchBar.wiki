@@ -176,6 +176,134 @@ For example:
 		sH.SubTitle.Text = currentProduct.SubTitle;
 	}
 
-5. 
+**5. GetSingleViewHeight** - this method is used by the **MaterialSearchBar** to calculate the total height of the suggestions list. **Note** that View-the elements in this list must have the **same height**. Imagine that our View has a height 60dp:
 
-## Step 4. 
+For example:
+
+	public override int GetSingleViewHeight()
+	{
+		return 60;
+	}
+
+***
+
+## Step 5. Define the Filter.
+
+This class is used for filtering the data to display.
+
+	public partial class CustomSuggestionsAdapter
+	{
+		public class CustomFilter : Filter
+		{
+			public CustomSuggestionsAdapter Adapter;
+
+			public CustomFilter(CustomSuggestionsAdapter adapter)
+			{
+				Adapter = adapter;
+			}
+
+			protected override FilterResults PerformFiltering(ICharSequence constraint)
+			{
+				FilterResults results = new FilterResults();
+				string term = constraint.ToString();
+
+				if (!string.IsNullOrEmpty(term))
+				{
+					Suggestions_Reader = Suggestions_Clone_Reader.Where(x => x.ToLower().Contains(term.ToLower())).Distinct().ToList();
+				}
+				else
+				{
+					Suggestions_Reader = Suggestions_Clone_Reader.ToList();
+				}
+				results.Values = GetJavaObjects(Suggestions_Reader);
+				return results;
+			}
+
+			private Object[] GetJavaObjects(List<string> suggestions)
+			{
+				Object[] resultsValues = new Object[suggestions.Count()];
+				for (var i = 0; i < suggestions.Count; i++)
+				{
+					resultsValues[i] = suggestions[i];
+				}
+				return resultsValues;
+			}
+
+			protected override void PublishResults(ICharSequence constraint, FilterResults results)
+			{
+				Suggestions_Reader.Clear();
+				foreach (var item in (Object[])results.Values)
+				{
+					if (!string.IsNullOrEmpty(item.ToString()))
+					{
+						Suggestions_Reader.Add(item.ToString());
+					}
+				}
+				Adapter.SetSuggestions(Suggestions_Reader);
+
+				Adapter.NotifyDataSetChanged();
+			}
+		}
+	}
+
+***
+
+## Step 6. Setting up MaterialSearchBar
+
+	private static CustomSuggestionsAdapter CustomSuggestionsAdapter { get; set; }
+	
+	private List<Product> Products = new List<Product>() {
+        new Product("Simvastatin", "Red"),
+        new Product("Carrot Daucus carota", "Orange"),
+        new Product("Sodium Fluoride", "Orange"),
+        new Product("White Kidney Beans", "Mandarin"),
+        new Product("Salicylic Acid", "Green"),
+        new Product("cetirizine hydrochloride", "Purple"),
+        new Product("Mucor racemosus", "Red"),
+        new Product("Thymol", "Brown"),
+        new Product("TOLNAFTATE", "Brown"),
+        new Product("Albumin Human", "Red")
+    };
+
+	private MaterialSearchBar MSearchBar { get; set; }
+
+    protected override void OnCreate(Bundle savedInstanceState)
+    {
+        base.OnCreate(savedInstanceState);
+
+        MSearchBar = FindViewById<MaterialSearchBar>(Resource.Id.searchBar);
+
+        MSearchBar.SetOnSearchActionListener(this);
+
+        MSearchBar.AddTextChangeListener(new MaterialSearchBarListener());
+		
+		List<string> suggestions = Products.Select(x => x.Title).ToList();
+
+        CustomSuggestionsAdapter = new CustomSuggestionsAdapter(inflater);
+        CustomSuggestionsAdapter.Filter = new CustomFilter(CustomSuggestionsAdapter);
+
+        CustomSuggestionsAdapter.SetSuggestions(suggestions);
+        CustomSuggestionsAdapter.UpdateSuggestions(Products);
+
+        MSearchBar.SetCustomSuggestionAdapter(CustomSuggestionsAdapter);
+    }
+	
+    private class MaterialSearchBarListener : Java.Lang.Object, ITextWatcher
+    {
+        public void AfterTextChanged(IEditable s)
+        {
+
+        }
+
+        public void BeforeTextChanged(ICharSequence s, int start, int count, int after)
+        {
+
+        }
+
+        public void OnTextChanged(ICharSequence s, int start, int before, int count)
+        {
+            CustomSuggestionsAdapter.Filter.InvokeFilter(s);
+        }
+    }
+
+
