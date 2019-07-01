@@ -4,6 +4,8 @@
 
 https://www.nuget.org/packages/Xamarin-MaterialSearchBar/
 
+***
+
 **Step 2. Define your control in your XML**
 
     <tk.supernovaic.MaterialSearchBar.MaterialSearchBar
@@ -16,6 +18,8 @@ https://www.nuget.org/packages/Xamarin-MaterialSearchBar/
         android:id="@+id/searchBar" />
 
 **Step 3. Define your Activity**
+
+***
 
 Edit the Activity (**AppCompatActivity**) where you are working and add the following parts:
 
