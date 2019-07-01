@@ -23,7 +23,7 @@ Edit the Activity (**AppCompatActivity**) where you are working and add the foll
 * Create an object of the type MaterialSearchBar.
 * Create a listener for listening your Bar.
 
-Example code:
+*Example code:*
 
     public partial class YourClassActivity : AppCompatActivity, MaterialSearchBar.IOnSearchActionListener
     {    
