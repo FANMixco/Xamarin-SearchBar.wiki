@@ -1,1 +1,1 @@
-All Rights Reserved Supernova IC 2017-2019.
+All Rights Reserved [Supernova IC](http://supernovaic.tk) 2017-2019.
