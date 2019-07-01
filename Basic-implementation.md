@@ -1,5 +1,7 @@
 ![](https://raw.githubusercontent.com/mancj/MaterialSearchBar/master/art/preview.gif)
 
+***
+
 **Step 1. Download the NuGet from:**
 
 https://www.nuget.org/packages/Xamarin-MaterialSearchBar/
