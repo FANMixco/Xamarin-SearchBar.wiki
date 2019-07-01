@@ -6,9 +6,7 @@ https://www.nuget.org/packages/Xamarin-MaterialSearchBar/
 
 After you need to do the changes in the following sections:
 
-**XML**
-
-Add your new control to your XML:
+**Step 1. Define your control in your XML**
 
     <tk.supernovaic.MaterialSearchBar.MaterialSearchBar
         style="@style/MaterialSearchBarLight"
@@ -18,13 +16,14 @@ Add your new control to your XML:
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/searchBar" />
-**C#**
 
-Next edit Activity (**AppCompatActivity**) while adding:
+**Step 2. Define your Activity**
 
-* MaterialSearchBar.IOnSearchActionListener for reading the buttons actions in the Bar.
-* Creating an object of the type MaterialSearchBar.
-* Creating a listener for listening your Bar.
+Edit the Activity (**AppCompatActivity**) where you are working and add the following parts:
+
+* MaterialSearchBar.IOnSearchActionListener **interface** for reading the buttons actions in the Bar.
+* Create an object of the type MaterialSearchBar.
+* Create a listener for listening your Bar.
 
 Example code:
 
