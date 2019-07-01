@@ -1,0 +1,1 @@
+All Rights Reserved Supernova IC 2017-2019.
