@@ -8,7 +8,7 @@ https://www.nuget.org/packages/Xamarin-MaterialSearchBar/
 
 ***
 
-###Step 2. Define your control in your XML
+### Step 2. Define your control in your XML
 
 ```xml
 <tk.supernovaic.MaterialSearchBar.MaterialSearchBar
