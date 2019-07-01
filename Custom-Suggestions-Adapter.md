@@ -277,7 +277,7 @@ This class is used for filtering the data to display.
 
         MSearchBar.AddTextChangeListener(new MaterialSearchBarListener());
 		
-		List<string> suggestions = Products.Select(x => x.Title).ToList();
+	List<string> suggestions = Products.Select(x => x.Title).ToList();
 
         CustomSuggestionsAdapter = new CustomSuggestionsAdapter(inflater);
         CustomSuggestionsAdapter.Filter = new CustomFilter(CustomSuggestionsAdapter);
