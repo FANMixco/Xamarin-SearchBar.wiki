@@ -4,7 +4,7 @@ https://www.nuget.org/packages/Xamarin-MaterialSearchBar/
 
 After you need to do the changes in the following sections:
 
-# XML
+**XML**
 
 Add your new control to your XML:
 
@@ -16,7 +16,7 @@ Add your new control to your XML:
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/searchBar" />
-# C#
+**C#**
 
 Next edit **AppCompatActivity** while adding:
 
