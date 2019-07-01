@@ -1,12 +1,10 @@
 ![](https://raw.githubusercontent.com/mancj/MaterialSearchBar/master/art/preview.gif)
 
-Download the **NuGet** from:
+**Step 1. Download the NuGet from:**
 
 https://www.nuget.org/packages/Xamarin-MaterialSearchBar/
 
-After you need to do the changes in the following sections:
-
-**Step 1. Define your control in your XML**
+**Step 2. Define your control in your XML**
 
     <tk.supernovaic.MaterialSearchBar.MaterialSearchBar
         style="@style/MaterialSearchBarLight"
@@ -17,7 +15,7 @@ After you need to do the changes in the following sections:
         android:layout_height="wrap_content"
         android:id="@+id/searchBar" />
 
-**Step 2. Define your Activity**
+**Step 3. Define your Activity**
 
 Edit the Activity (**AppCompatActivity**) where you are working and add the following parts:
 
