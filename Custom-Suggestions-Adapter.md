@@ -1,12 +1,12 @@
 ![](https://github.com/mancj/MaterialSearchBar/raw/master/art/pv3.png)
 
-## Prerequisites:
+### Prerequisites:
 
 [Basic implementation tutorial](https://github.com/FANMixco/Xamarin-SearchBar/wiki/Basic-implementation)
 
 ***
 
-## Step 1. Define your data model.
+### Step 1. Define your data model.
 
 ```csharp
 public class Product
@@ -24,7 +24,7 @@ public class Product
 
 ***
 
-## Step 2. Create a ViewHolder.
+### Step 2. Create a ViewHolder.
 
 This class inherits from the **RecyclerView.ViewHolder**. The ViewHolder will perform the same functions as in RecyclerView. If you have some doubts about it, you can check it [here](https://developer.android.com/reference/android/support/v7/widget/RecyclerView.ViewHolder.html).
 
@@ -46,7 +46,7 @@ public class SuggestionHolder : RecyclerView.ViewHolder
 
 ***
 
-## Step 3. Create an XML Template.
+### Step 3. Create an XML Template.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -92,7 +92,7 @@ public class SuggestionHolder : RecyclerView.ViewHolder
 
 ***
 
-## Step 4. Create an Adapter
+### Step 4. Create an Adapter
 
 This adapter is going to inherit from the **SuggestionsAdapter** and it possess some methods to override:
 
@@ -207,7 +207,7 @@ public override int GetSingleViewHeight()
 
 ***
 
-## Step 5. Define the Filter.
+### Step 5. Define the Filter.
 
 This class is used for filtering the data to display.
 
@@ -270,7 +270,7 @@ public partial class CustomSuggestionsAdapter
 
 ***
 
-## Step 6. Setting up MaterialSearchBar
+### Step 6. Setting up MaterialSearchBar
 
 ```csharp
 private static CustomSuggestionsAdapter CustomSuggestionsAdapter { get; set; }
