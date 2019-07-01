@@ -1,3 +1,5 @@
+![](https://raw.githubusercontent.com/mancj/MaterialSearchBar/master/art/preview.gif)
+
 Download the **NuGet** from:
 
 https://www.nuget.org/packages/Xamarin-MaterialSearchBar/
@@ -18,7 +20,7 @@ Add your new control to your XML:
         android:id="@+id/searchBar" />
 **C#**
 
-Next edit **AppCompatActivity** while adding:
+Next edit Activity (**AppCompatActivity**) while adding:
 
 * MaterialSearchBar.IOnSearchActionListener for reading the buttons actions in the Bar.
 * Creating an object of the type MaterialSearchBar.
