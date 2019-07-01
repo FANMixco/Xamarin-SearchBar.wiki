@@ -4,7 +4,7 @@
  - `EnableSearch()`
  - `GetLastSuggestions()`
  - `PopUpMenu`
- - `GetText`
+ - `GetText()`
  - `HideSuggestionList()`
  - `InflateMenu(int menuResource)`
  - `InflateMenu(int menuResource, int icon)`
