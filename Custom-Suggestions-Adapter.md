@@ -90,16 +90,16 @@ This class inherits from the **RecyclerView.ViewHolder**. The ViewHolder will pe
 
 This adapter is going to inherit from the **SuggestionsAdapter** and it possess some methods to override:
 
-* GetSingleViewHeight()
-* OnCreateViewHolder(...)
-* OnBindSuggestionHolder(...)
+* `GetSingleViewHeight()`
+* `OnCreateViewHolder(...)`
+* `OnBindSuggestionHolder(...)`
 
 And other public methods, such as:
 
-* AddSuggestion(string r)
-* SetSuggestions(List<string> suggestions)
-* ClearSuggestions()
-* DeleteSuggestion(int position, string r)
+* `AddSuggestion(string r)`
+* `SetSuggestions(List<string> suggestions)`
+* `ClearSuggestions()`
+* `DeleteSuggestion(int position, string r)`
 
 This is an example of the class to implement:
 
