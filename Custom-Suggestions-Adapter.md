@@ -130,9 +130,8 @@ public partial class CustomSuggestionsAdapter : SuggestionsAdapter
 ```
 
 Now, you need to define the following actions:
-**1. Define two static lists** for representing the **Suggestions** and **Suggestions_clone** objects from the SuggestionsAdapter. Also, a **copy** of your **Data Model**.
 
-For example:
+**1. Define two static lists** for representing the **Suggestions** and **Suggestions_clone** objects from the SuggestionsAdapter. Also, a **copy** of your **Data Model**.
 
 ```csharp
 private static List<string> Suggestions_Reader;
@@ -140,7 +139,7 @@ private static List<string> Suggestions_Clone_Reader;
 private Products Products_Clone { get; set; }
 ```
 
-They can be reassigned as follow:
+They can be re-assigned as follow:
 
 ```csharp
 public void UpdateSuggestions(Products products)
@@ -155,8 +154,6 @@ This must be triggered after the **SuggestionsAdapter** has been **initialized**
 
 **2. Define an Inflater**.
 
-For example:
-
 ```csharp
 private readonly LayoutInflater Inflater;
 
@@ -168,8 +165,6 @@ public CustomSuggestionsAdapter(LayoutInflater inflater) : base(inflater)
 
 **3. OnCreateViewHolder** - in this method you need to create and return an instance of your SuggestionHolder.
 
-For example:
-
 ```csharp
 public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 {
@@ -179,8 +174,6 @@ public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int
 ```
 
 **4. OnBindSuggestionHolder** - this method is used to get the data and from the suggestions and bind them to the SuggestionsHolder. Also, you need to cast your ViewHolder to your type.
-
-For example:
 
 ```csharp
 public override void OnBindSuggestionHolder(string suggestion, RecyclerView.ViewHolder holder, int position)
@@ -195,8 +188,6 @@ public override void OnBindSuggestionHolder(string suggestion, RecyclerView.View
 ```
 
 **5. GetSingleViewHeight** - this method is used by the **MaterialSearchBar** to calculate the total height of the suggestions list. **Note** that View-the elements in this list must have the **same height**. Imagine that our View has a height 60dp:
-
-For example:
 
 ```csharp
 public override int GetSingleViewHeight()
