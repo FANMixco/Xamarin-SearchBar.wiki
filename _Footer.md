@@ -1,1 +1,1 @@
-All Rights Reserved [Supernova IC](http://supernovaic.tk) 2017-2019. Based on: [MaterialSearchBar by Mansur.](https://github.com/mancj/MaterialSearchBar/wiki)
+All Rights Reserved [Supernova IC](http://supernovaic.tk) 2017-2019. Based on: [MaterialSearchBar by Mansur Nashaev.](https://github.com/mancj/MaterialSearchBar/wiki)
