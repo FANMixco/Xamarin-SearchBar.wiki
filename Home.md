@@ -4,7 +4,7 @@
 
 ### [Basic implementation](https://github.com/FANMixco/Xamarin-SearchBar/wiki/Basic-implementation)
 
-Learn how to include the Xamarin-MaterialSearchBar into your project
+Learn how to include the Xamarin-MaterialSearchBar into your project.
 
 ### [Styling the Search Bar](https://github.com/FANMixco/Xamarin-SearchBar/wiki/Styling-Xamarin-MaterialSearchBar)
 
