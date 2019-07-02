@@ -131,7 +131,7 @@ public partial class CustomSuggestionsAdapter : SuggestionsAdapter
 
 Now, you need to define the following actions:
 
-**1. A **copy** of your **Data Model**.
+**1. Copy your Data Model.**
 
 ```csharp
 private Products Products_Clone { get; set; }
