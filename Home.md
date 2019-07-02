@@ -1,4 +1,4 @@
-Welcome to the Xamarin-MaterialSearchBar wiki!
+## Welcome to the Xamarin-MaterialSearchBar wiki!
 
 ### Learn how to include Xamarin-MaterialSearchBar into your project.
 
