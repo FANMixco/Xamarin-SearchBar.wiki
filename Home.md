@@ -22,4 +22,4 @@ How to customize the Xamarin-MaterialSearchBar's suggestions list.
 
 ### [XML attributes](https://github.com/FANMixco/Xamarin-SearchBar/wiki/XML-attributes)
 
-### [Public methods](https://github.com/FANMixco/Xamarin-SearchBar/wiki/Public-methods-and-properties)
+### [Public methods](https://github.com/FANMixco/Xamarin-SearchBar/wiki/Public-methods)
