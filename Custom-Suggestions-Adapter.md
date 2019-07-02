@@ -131,39 +131,24 @@ public partial class CustomSuggestionsAdapter : SuggestionsAdapter
 
 Now, you need to define the following actions:
 
-**1. Define two static lists** for representing the **Suggestions** and **Suggestions_clone** objects from the SuggestionsAdapter. Also, a **copy** of your **Data Model**.
+**1. A **copy** of your **Data Model**.
 
 ```csharp
-private static List<string> Suggestions_Reader;
-private static List<string> Suggestions_Clone_Reader;
 private Products Products_Clone { get; set; }
 ```
 
-They can be re-assigned as follow:
+The data can be assigned as follow:
 
 ```csharp
 public void UpdateSuggestions(Products products)
 {
-	Suggestions_Reader = Suggestions;
-	Suggestions_Clone_Reader = Suggestions_clone;
 	Products_Clone = products;
 }
 ```
 
 This must be triggered after the **SuggestionsAdapter** has been **initialized**.
 
-**2. Define an Inflater**.
-
-```csharp
-private readonly LayoutInflater Inflater;
-
-public CustomSuggestionsAdapter(LayoutInflater inflater) : base(inflater)
-{
-	Inflater = inflater;
-}
-```	
-
-**3. OnCreateViewHolder** - in this method you need to create and return an instance of your SuggestionHolder.
+**2. OnCreateViewHolder** - in this method you need to create and return an instance of your SuggestionHolder.
 
 ```csharp
 public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
@@ -173,7 +158,7 @@ public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int
 }
 ```
 
-**4. OnBindSuggestionHolder** - this method is used to get the data and from the suggestions and bind them to the SuggestionsHolder. Also, you need to cast your ViewHolder to your type.
+**3. OnBindSuggestionHolder** - this method is used to get the data and from the suggestions and bind them to the SuggestionsHolder. Also, you need to cast your ViewHolder to your type.
 
 ```csharp
 public override void OnBindSuggestionHolder(string suggestion, RecyclerView.ViewHolder holder, int position)
@@ -187,7 +172,7 @@ public override void OnBindSuggestionHolder(string suggestion, RecyclerView.View
 }
 ```
 
-**5. GetSingleViewHeight** - this method is used by the **MaterialSearchBar** to calculate the total height of the suggestions list. **Note** that View-the elements in this list must have the **same height**. Imagine that our View has a height 60dp:
+**4. GetSingleViewHeight** - this method is used by the **MaterialSearchBar** to calculate the total height of the suggestions list. **Note** that View-the elements in this list must have the **same height**. Imagine that our View has a height 60dp:
 
 ```csharp
 public override int GetSingleViewHeight()
@@ -221,13 +206,13 @@ public partial class CustomSuggestionsAdapter
 
 			if (!string.IsNullOrEmpty(term))
 			{
-				Suggestions_Reader = Suggestions_Clone_Reader.Where(x => x.ToLower().Contains(term.ToLower())).Distinct().ToList();
+				Suggestions = Suggestions_clone.Where(x => x.ToLower().Contains(term.ToLower())).Distinct().ToList();
 			}
 			else
 			{
-				Suggestions_Reader = Suggestions_Clone_Reader.ToList();
+				Suggestions = Suggestions_clone.ToList();
 			}
-			results.Values = GetJavaObjects(Suggestions_Reader);
+			results.Values = GetJavaObjects(Suggestions);
 			return results;
 		}
 
@@ -243,15 +228,15 @@ public partial class CustomSuggestionsAdapter
 
 		protected override void PublishResults(ICharSequence constraint, FilterResults results)
 		{
-			Suggestions_Reader.Clear();
+			Suggestions.Clear();
 			foreach (var item in (Object[])results.Values)
 			{
 				if (!string.IsNullOrEmpty(item.ToString()))
 				{
-					Suggestions_Reader.Add(item.ToString());
+					Suggestions.Add(item.ToString());
 				}
 			}
-			Adapter.SetSuggestions(Suggestions_Reader);
+			Adapter.SetSuggestions(Suggestions);
 
 			Adapter.NotifyDataSetChanged();
 		}
