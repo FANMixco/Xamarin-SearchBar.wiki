@@ -94,7 +94,7 @@ public class SuggestionHolder : RecyclerView.ViewHolder
 
 ### Step 4. Create an Adapter
 
-This adapter is going to inherit from the **SuggestionsAdapter** and it possess some methods to override:
+This adapter is going to inherit from the **SuggestionsAdapter** and it possesses the following methods to override:
 
 * `GetSingleViewHeight()`
 * `OnCreateViewHolder(...)`
