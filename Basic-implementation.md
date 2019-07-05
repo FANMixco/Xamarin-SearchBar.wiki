@@ -4,7 +4,7 @@
 
 ### Step 1. Download the package from NuGet:
 
-https://www.nuget.org/packages/Xamarin-MaterialSearchBar/
+[![NuGet Badge Xamarin-MaterialSearchBar](https://buildstats.info/nuget/Xamarin-MaterialSearchBar)](https://www.nuget.org/packages/Xamarin-MaterialSearchBar/)
 
 ***
 
