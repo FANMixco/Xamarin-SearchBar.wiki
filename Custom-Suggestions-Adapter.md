@@ -1,6 +1,6 @@
 ![](https://github.com/mancj/MaterialSearchBar/raw/master/art/pv3.png)
 
-### Prerequisites:
+## Prerequisites:
 
 [Basic implementation tutorial](https://github.com/FANMixco/Xamarin-SearchBar/wiki/Basic-implementation)
 
