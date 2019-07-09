@@ -198,7 +198,8 @@ public partial class CustomSuggestionsAdapter
 {
 	public class CustomFilter : Filter
 	{
-		public CustomSuggestionsAdapter Adapter;
+		public CustomSuggestionsAdapter Adapter { get; set; }
+		private List<string> Suggestions_backup { get; set; }
 
 		public CustomFilter(CustomSuggestionsAdapter adapter)
 		{
@@ -207,16 +208,21 @@ public partial class CustomSuggestionsAdapter
 
 		protected override FilterResults PerformFiltering(ICharSequence constraint)
 		{
+			if (Suggestions_backup == null)
+			{
+                    		Suggestions_backup = Suggestions_clone;
+			}
+
 			FilterResults results = new FilterResults();
 			string term = constraint.ToString();
 
 			if (!string.IsNullOrEmpty(term))
 			{
-				Suggestions = Suggestions_clone.Where(x => x.ToLower().Contains(term.ToLower())).Distinct().ToList();
+				Suggestions = Suggestions_backup.Where(x => x.ToLower().Contains(term.ToLower())).Distinct().ToList();
 			}
 			else
 			{
-				Suggestions = Suggestions_clone.ToList();
+				Suggestions = Suggestions_backup;
 			}
 			results.Values = GetJavaObjects(Suggestions);
 			return results;
