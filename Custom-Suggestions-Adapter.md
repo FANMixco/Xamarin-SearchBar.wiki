@@ -116,20 +116,25 @@ This is an example of the class to implement:
 ```csharp
 public partial class CustomSuggestionsAdapter : SuggestionsAdapter
 {
-	public override int GetSingleViewHeight()
-	{
-		return 0;
-	}
+    public CustomSuggestionsAdapter(LayoutInflater inflater) : base(inflater)
+    {
 
-	public override void OnBindSuggestionHolder(string suggestion, RecyclerView.ViewHolder holder, int position)
-	{
+    }
 
-	}
+    public override int GetSingleViewHeight()
+    {
+        return 0;
+    }
 
-	public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
-	{
-		return null;
-	}
+    public override void OnBindSuggestionHolder(string suggestion, RecyclerView.ViewHolder holder, int position)
+    {
+
+    }
+
+    public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
+    {
+        return null;
+    }
 }
 ```
 
@@ -138,7 +143,7 @@ Now, you need to define the following actions:
 **1. Copy your Data Model.**
 
 ```csharp
-private List<Product> Products_Clone { get; set; }
+private List<Product> Products { get; set; }
 ```
 
 The data can be assigned as follow:
@@ -146,7 +151,7 @@ The data can be assigned as follow:
 ```csharp
 public void UpdateSuggestions(List<Product> products)
 {
-	Products_Clone = products;
+    Products = products;
 }
 ```
 
@@ -157,8 +162,10 @@ This must be triggered after the **SuggestionsAdapter** has been **initialized**
 ```csharp
 public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 {
-	var view = Inflater.Inflate(Resource.Layout.item_custom_suggestion, parent, false);
-	return new SuggestionHolder(view);
+    using (var view = Inflater.Inflate(Resource.Layout.item_custom_suggestion, parent, false))
+    {
+        return new SuggestionHolder(view);
+    }
 }
 ```
 
@@ -167,12 +174,12 @@ public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int
 ```csharp
 public override void OnBindSuggestionHolder(string suggestion, RecyclerView.ViewHolder holder, int position)
 {
-	var sH = holder as SuggestionHolder;
-	
-	var currentProduct = Products_Clone.First(x => x.Title == suggestion);
+    var sH = holder as SuggestionHolder;
 
-	sH.Title.Text = currentProduct.Title;
-	sH.SubTitle.Text = currentProduct.SubTitle;
+    var currentProduct = Products.First(x => x.Title == suggestion);
+
+    sH.Title.Text = currentProduct.Title;
+    sH.SubTitle.Text = currentProduct.SubTitle;
 }
 ```
 
@@ -181,7 +188,7 @@ public override void OnBindSuggestionHolder(string suggestion, RecyclerView.View
 ```csharp
 public override int GetSingleViewHeight()
 {
-	return 60;
+    return 60;
 }
 ```
 
@@ -194,63 +201,63 @@ This class is used for filtering the data to display.
 ```csharp
 public partial class CustomSuggestionsAdapter
 {
-	public class CustomFilter : Filter
-	{
-		public CustomSuggestionsAdapter Adapter { get; set; }
-		private List<string> Suggestions_backup { get; set; }
+    public class CustomFilter : Filter
+    {
+        public CustomSuggestionsAdapter Adapter { get; set; }
+        private List<string> Suggestions_backup { get; set; }
 
-		public CustomFilter(CustomSuggestionsAdapter adapter)
-		{
-			Adapter = adapter;
-		}
+        public CustomFilter(CustomSuggestionsAdapter adapter)
+        {
+            Adapter = adapter;
+        }
 
-		protected override FilterResults PerformFiltering(ICharSequence constraint)
-		{
-			if (Suggestions_backup == null)
-			{
-                    		Suggestions_backup = Suggestions_clone;
-			}
+        protected override FilterResults PerformFiltering(ICharSequence constraint)
+        {
+            if (Suggestions_backup == null)
+            {
+                Suggestions_backup = Suggestions_clone;
+            }
 
-			FilterResults results = new FilterResults();
-			string term = constraint.ToString();
+            FilterResults results = new FilterResults();
+            string term = constraint.ToString();
 
-			if (!string.IsNullOrEmpty(term))
-			{
-				Suggestions = Suggestions_backup.Where(x => x.ToLower().Contains(term.ToLower())).Distinct().ToList();
-			}
-			else
-			{
-				Suggestions = Suggestions_backup;
-			}
-			results.Values = GetJavaObjects(Suggestions);
-			return results;
-		}
+            if (!string.IsNullOrEmpty(term))
+            {
+                Suggestions = Suggestions_backup.Where(x => x.ToLower().Contains(term.ToLower())).Distinct().ToList();
+            }
+            else
+            {
+                Suggestions = Suggestions_backup;
+            }
+            results.Values = GetJavaObjects(Suggestions);
+            return results;
+        }
 
-		private Object[] GetJavaObjects(List<string> suggestions)
-		{
-			Object[] resultsValues = new Object[suggestions.Count()];
-			for (var i = 0; i < suggestions.Count; i++)
-			{
-				resultsValues[i] = suggestions[i];
-			}
-			return resultsValues;
-		}
+        private Object[] GetJavaObjects(List<string> suggestions)
+        {
+            Object[] resultsValues = new Object[suggestions.Count()];
+            for (var i = 0; i < suggestions.Count; i++)
+            {
+                resultsValues[i] = suggestions[i];
+            }
+            return resultsValues;
+        }
 
-		protected override void PublishResults(ICharSequence constraint, FilterResults results)
-		{
-			Suggestions.Clear();
-			foreach (var item in (Object[])results.Values)
-			{
-				if (!string.IsNullOrEmpty(item.ToString()))
-				{
-					Suggestions.Add(item.ToString());
-				}
-			}
-			Adapter.SetSuggestions(Suggestions);
+        protected override void PublishResults(ICharSequence constraint, FilterResults results)
+        {
+            Suggestions.Clear();
+            foreach (var item in (Object[])results.Values)
+            {
+                if (!string.IsNullOrEmpty(item.ToString()))
+                {
+                    Suggestions.Add(item.ToString());
+                }
+            }
+            Adapter.SetSuggestions(Suggestions);
 
-			Adapter.NotifyDataSetChanged();
-		}
-	}
+            Adapter.NotifyDataSetChanged();
+        }
+    }
 }
 ```
 
@@ -278,39 +285,40 @@ private MaterialSearchBar MSearchBar { get; set; }
 
 protected override void OnCreate(Bundle savedInstanceState)
 {
-	base.OnCreate(savedInstanceState);
+    base.OnCreate(savedInstanceState);
 
-	MSearchBar = FindViewById<MaterialSearchBar>(Resource.Id.searchBar);
+    MSearchBar = FindViewById<MaterialSearchBar>(Resource.Id.searchBar);
 
-	MSearchBar.SetOnSearchActionListener(this);
+    MSearchBar.SetOnSearchActionListener(this);
 
-	MSearchBar.AddTextChangeListener(new MaterialSearchBarListener());
+    MSearchBar.AddTextChangeListener(new MaterialSearchBarListener());
 
-	CustomSuggestionsAdapter = new CustomSuggestionsAdapter(inflater);
-	CustomSuggestionsAdapter.Filter = new CustomFilter(CustomSuggestionsAdapter);
+    LayoutInflater inflater = (LayoutInflater)GetSystemService(LayoutInflaterService);
+    CustomSuggestionsAdapter = new CustomSuggestionsAdapter(inflater);
+    CustomSuggestionsAdapter.Filter = new CustomFilter(CustomSuggestionsAdapter);
 
-	List<string> suggestions = Products.Select(x => x.Title).ToList();
-	CustomSuggestionsAdapter.SetSuggestions(suggestions);
-	CustomSuggestionsAdapter.UpdateSuggestions(Products);
+    List<string> suggestions = Products.Select(x => x.Title).ToList();
+    CustomSuggestionsAdapter.SetSuggestions(suggestions);
+    CustomSuggestionsAdapter.UpdateSuggestions(Products);
 
-	MSearchBar.SetCustomSuggestionAdapter(CustomSuggestionsAdapter);
+    MSearchBar.SetCustomSuggestionAdapter(CustomSuggestionsAdapter);
 }
 
 private class MaterialSearchBarListener : Java.Lang.Object, ITextWatcher
 {
-	public void AfterTextChanged(IEditable s)
-	{
+    public void AfterTextChanged(IEditable s)
+    {
 
-	}
+    }
 
-	public void BeforeTextChanged(ICharSequence s, int start, int count, int after)
-	{
+    public void BeforeTextChanged(ICharSequence s, int start, int count, int after)
+    {
 
-	}
+    }
 
-	public void OnTextChanged(ICharSequence s, int start, int before, int count)
-	{
-		CustomSuggestionsAdapter.Filter.InvokeFilter(s);
-	}
+    public void OnTextChanged(ICharSequence s, int start, int before, int count)
+    {
+        CustomSuggestionsAdapter.Filter.InvokeFilter(s);
+    }
 }
 ```
