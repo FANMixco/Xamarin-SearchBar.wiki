@@ -11,14 +11,14 @@
 ```csharp
 public class Product
 {
-	public string Title { get; set; }
-	public string SubTitle { get; set; }
+    public string Title { get; set; }
+    public string SubTitle { get; set; }
 
-	public Product(string title, string subTitle)
-	{
-		Title = title;
-		SubTitle = subTitle;
-	}
+    public Product(string title, string subTitle)
+    {
+        Title = title;
+        SubTitle = subTitle;
+    }
 }
 ```
 
@@ -31,22 +31,22 @@ This class inherits from the **RecyclerView.ViewHolder**. The ViewHolder will pe
 ```csharp
 public class SuggestionHolder : RecyclerView.ViewHolder
 {
-	public TextView Title { get; set; }
-	public TextView SubTitle { get; set; }
-	public ImageView ImgThumbnail { get; set; }
+    public TextView Title { get; set; }
+    public TextView SubTitle { get; set; }
+    public ImageView ImgThumbnail { get; set; }
 
-	public SuggestionHolder(View itemView) : base(itemView)
-	{
-		Title = itemView.FindViewById<TextView>(Resource.Id.title);
-		SubTitle = itemView.FindViewById<TextView>(Resource.Id.subtitle);
-		ImgThumbnail = itemView.FindViewById<ImageView>(Resource.Id.imgThumbnail);
-                itemView.Click += ItemView_Click;
-	}
+    public SuggestionHolder(View itemView) : base(itemView)
+    {
+        Title = itemView.FindViewById<TextView>(Resource.Id.title);
+        SubTitle = itemView.FindViewById<TextView>(Resource.Id.subtitle);
+        ImgThumbnail = itemView.FindViewById<ImageView>(Resource.Id.imgThumbnail);
+        itemView.Click += ItemView_Click;
+    }
 
-	private void ItemView_Click(object sender, System.EventArgs e)
-	{
+    private void ItemView_Click(object sender, System.EventArgs e)
+    {
 
-	}
+    }
 }
 ```
 
@@ -56,7 +56,8 @@ public class SuggestionHolder : RecyclerView.ViewHolder
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	android:orientation="horizontal" android:layout_width="match_parent"
 	android:padding="16dp"
