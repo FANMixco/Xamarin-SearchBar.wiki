@@ -32,13 +32,13 @@ This class inherits from the **RecyclerView.ViewHolder**. The ViewHolder will pe
 public class SuggestionHolder : RecyclerView.ViewHolder
 {
 	public TextView Title { get; set; }
-	public TextView Subtitle { get; set; }
+	public TextView SubTitle { get; set; }
 	public ImageView ImgThumbnail { get; set; }
 
 	public SuggestionHolder(View itemView) : base(itemView)
 	{
 		Title = itemView.FindViewById<TextView>(Resource.Id.title);
-		Subtitle = itemView.FindViewById<TextView>(Resource.Id.subtitle);
+		SubTitle = itemView.FindViewById<TextView>(Resource.Id.subtitle);
 		ImgThumbnail = itemView.FindViewById<ImageView>(Resource.Id.imgThumbnail);
                 itemView.Click += ItemView_Click;
 	}
@@ -67,8 +67,7 @@ public class SuggestionHolder : RecyclerView.ViewHolder
 	<ImageView
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		app:srcCompat="@drawable/basket"
-		android:id="@+id/imageView2" />
+		android:id="@+id/imgThumbnail" />
 
 	<LinearLayout
 		android:orientation="vertical"
@@ -92,7 +91,6 @@ public class SuggestionHolder : RecyclerView.ViewHolder
 			android:id="@+id/subtitle"
 			android:layout_marginTop="4dp" />
 	</LinearLayout>
-
 </LinearLayout>
 ```
 
@@ -140,13 +138,13 @@ Now, you need to define the following actions:
 **1. Copy your Data Model.**
 
 ```csharp
-private Products Products_Clone { get; set; }
+private List<Product> Products_Clone { get; set; }
 ```
 
 The data can be assigned as follow:
 
 ```csharp
-public void UpdateSuggestions(Products products)
+public void UpdateSuggestions(List<Product> products)
 {
 	Products_Clone = products;
 }
@@ -171,7 +169,7 @@ public override void OnBindSuggestionHolder(string suggestion, RecyclerView.View
 {
 	var sH = holder as SuggestionHolder;
 	
-	var currentProduct = Products.First(x => x.Title == suggestion);
+	var currentProduct = Products_Clone.First(x => x.Title == suggestion);
 
 	sH.Title.Text = currentProduct.Title;
 	sH.SubTitle.Text = currentProduct.SubTitle;
