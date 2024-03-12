@@ -18,8 +18,8 @@ How to add custom action items.
 
 How to customize the Xamarin-MaterialSearchBar's suggestions list.
 
-### Properties and configuration.
+### Properties and configuration:
 
-### [XML attributes](https://github.com/FANMixco/Xamarin-SearchBar/wiki/XML-attributes)
+#### [XML attributes](https://github.com/FANMixco/Xamarin-SearchBar/wiki/XML-attributes)
 
-### [Public methods](https://github.com/FANMixco/Xamarin-SearchBar/wiki/Public-methods)
+#### [Public methods](https://github.com/FANMixco/Xamarin-SearchBar/wiki/Public-methods)
